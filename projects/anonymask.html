@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnonyMask Studio Case Study · Sean Salvador</title>
+  <meta name="description" content="Case study of AnonyMask Studio: 1st Place & Most Innovative winner at CIIT Hackathon Jam 2026. 3D Three.js mood canvas, pixel emotion analyzer, and LocalStorage persistence." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AnonyMask Studio · Case Study" />
+  <meta property="og:description" content="1st Place & Most Innovative at CIIT Hackathon Jam 2026. Interactive 3D mental health studio built in 48 hours." />
+  <meta property="og:url" content="https://whyburrito.github.io/Portfolio/projects/anonymask.html" />
+  <meta property="og:image" content="https://whyburrito.github.io/Portfolio/assets/projects/anonymask/studio.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/case-study.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../js/vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="../js/vendor/three.module.min.js" />
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo" aria-label="Back to portfolio home">
+        <span class="nav__logo-star">&#10022;</span>
+        <span class="nav__logo-text">Sean Salvador</span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="../index.html#projects" class="nav__link">Projects</a>
+        <a href="../index.html#skills" class="nav__link">Skills</a>
+        <a href="../index.html#awards" class="nav__link">Awards</a>
+        <a href="../index.html#contact" class="nav__link">Contact</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="case-main">
+    <a href="../index.html#projects" class="case-back">&larr; Back to Portfolio</a>
+
+    <header class="case-hero reveal">
+      <span class="badge badge--gold">&#127942; 1st Place Best Overall &amp; Most Innovative</span>
+      <h1 class="case-hero__title">AnonyMask Studio</h1>
+      <p class="case-hero__lead">
+        A browser-based mood journal built in 48 hours for CIIT Hackathon Jam
+        2026 (theme: "Masks"). Instead of typing how they feel, users paint
+        directly onto a 3D mask while a real-time pixel analyzer estimates the
+        dominant emotion and tracks streaks locally.
+      </p>
+      <div class="case-hero__actions">
+        <a href="https://whyburrito.github.io/GrupoNgMalalakas-Hackathon/Pages/PaintPage.html" class="btn btn--primary" target="_blank" rel="noopener">Try Live Demo &rarr;</a>
+        <a href="https://github.com/whyburrito/GrupoNgMalalakas-Hackathon" class="btn btn--ghost" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </header>
+
+    <section class="glass case-meta reveal" aria-label="Project details">
+      <div class="case-meta__item">
+        <span class="case-meta__label">My Role</span>
+        <span class="case-meta__val">Core Logic &amp; Data Engine</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Timeline</span>
+        <span class="case-meta__val">Mar 2026 (48-hour sprint)</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Team</span>
+        <span class="case-meta__val">5 people (Grupo ng Malalakas)</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Event</span>
+        <span class="case-meta__val">CIIT Hackathon Jam 2026</span>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">Why We Built It</h2>
+      <div class="glass case-prose">
+        <p>
+          Standard mood-tracking apps ask you to type out a diary entry or pick
+          from a clinical dropdown. When people write, they tend to filter or
+          downplay what they're actually feeling—keeping a "social mask" on.
+        </p>
+        <p>
+          We designed AnonyMask to bypass the keyboard. Users rotate a 3D mask
+          in Three.js, pick a color and brush or stamp, and paint freely. My
+          part of the project was everything behind the canvas: reading pixel
+          data to score emotions in real time, saving entries privately on the
+          device, and watching for consecutive negative entries to trigger a
+          support check-in.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">How It Works</h2>
+      <div class="glass flow" role="img" aria-label="Pipeline from Three.js 3D raycast painting through HTML5 Canvas pixel color distance analyzer to LocalStorage journal and distress alert check">
+        <div class="flow__step">
+          <span class="flow__tag">1. 3D Canvas</span>
+          <span class="flow__title">Three.js Raycasting</span>
+          <span class="flow__desc">Maps pointer strokes on the 3D mask mesh onto an underlying 2D HTML5 Canvas texture.</span>
+        </div>
+        <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow__step flow__step--accent">
+          <span class="flow__tag">2. Pixel Analysis</span>
+          <span class="flow__title">Color-Distance Scoring</span>
+          <span class="flow__desc">Reads Canvas pixel buffers, compares RGB distances to emotion anchors, and computes intensity %.</span>
+        </div>
+        <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow__step">
+          <span class="flow__tag">3. Persistence</span>
+          <span class="flow__title">On-Device LocalStorage</span>
+          <span class="flow__desc">Serializes base64 mask snapshots, timestamps, and emotion metadata with zero server uploads.</span>
+        </div>
+        <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow__step">
+          <span class="flow__tag">4. Safety Check</span>
+          <span class="flow__title">Distress Streak Alert</span>
+          <span class="flow__desc">Checks recent journal history; consecutive negative entries prompt grounding &amp; crisis hotlines.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section reveal" id="screenshots">
+      <h2 class="case-section__title">Interface Showcase</h2>
+      <div class="gallery gallery--three">
+        <figure class="glass shot">
+          <button type="button" class="shot__btn" data-lightbox="../assets/projects/anonymask/studio.webp" data-caption="AnonyMask Studio — 3D mask canvas, color presets, brush controls, expression toggles, and live emotion readout.">
+            <img src="../assets/projects/anonymask/studio.webp" alt="AnonyMask Studio main painting interface with 3D mask and color palette" loading="lazy" width="1800" height="1013" />
+          </button>
+          <figcaption><strong>The Studio:</strong> 3D mask canvas with brush/stamp controls, expression toggles, and live emotion breakdown.</figcaption>
+        </figure>
+
+        <figure class="glass shot">
+          <button type="button" class="shot__btn" data-lightbox="../assets/projects/anonymask/emotion-log.webp" data-caption="Emotion Log — saved mask snapshots serialized in LocalStorage with dominant emotion badges.">
+            <img src="../assets/projects/anonymask/emotion-log.webp" alt="AnonyMask Emotion Log displaying saved painted masks with emotion tags" loading="lazy" width="1800" height="1013" />
+          </button>
+          <figcaption><strong>Emotion Log:</strong> Saved mask snapshots stored locally with timestamps and dominant emotion labels.</figcaption>
+        </figure>
+
+        <figure class="glass shot">
+          <button type="button" class="shot__btn" data-lightbox="../assets/projects/anonymask/safety-intervention.webp" data-caption="Support Page — Philippine crisis hotlines (2919, 1553), box breathing guide, and mental health resources.">
+            <img src="../assets/projects/anonymask/safety-intervention.webp" alt="AnonyMask safety intervention page with crisis hotlines and box breathing steps" loading="lazy" width="1800" height="1013" />
+          </button>
+          <figcaption><strong>Safety Intervention:</strong> Box breathing guide and local Philippine crisis hotlines surfaced on distress streaks.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">Key Engineering Decisions</h2>
+      <div class="decision-grid">
+        <article class="glass decision">
+          <span class="decision__kicker">Emotion Engine</span>
+          <h3 class="decision__title">Color-distance math over heavy ML</h3>
+          <p class="decision__body">
+            With a 48-hour deadline and zero backend budget, running a server ML
+            model wasn't realistic. Sampling the HTML5 Canvas <code>ImageData</code> and
+            computing Euclidean RGB distance against mapped emotion colors gave
+            instant feedback at 60fps right in the browser.
+          </p>
+        </article>
+
+        <article class="glass decision">
+          <span class="decision__kicker">Privacy First</span>
+          <h3 class="decision__title">Zero-server LocalStorage schema</h3>
+          <p class="decision__body">
+            Mental health entries are sensitive, so we kept everything on the
+            user's machine. Each journal entry serializes its base64 canvas
+            snapshot, timestamp, and dominant emotion into a structured JSON
+            array in <code>LocalStorage</code>—no account required and no data leaves the
+            browser.
+          </p>
+        </article>
+
+        <article class="glass decision">
+          <span class="decision__kicker">Safety Mechanism</span>
+          <h3 class="decision__title">Pattern-based distress alert</h3>
+          <p class="decision__body">
+            A single dark or red mask doesn't mean a crisis. Instead of
+            triggering on one entry, the history manager checks for consecutive
+            high-intensity negative entries across sessions before surfacing
+            the box-breathing exercise and Philippine crisis hotlines.
+          </p>
+        </article>
+
+        <article class="glass decision">
+          <span class="decision__kicker">Team Delivery</span>
+          <h3 class="decision__title">Clean split between UI and logic</h3>
+          <p class="decision__body">
+            Our two frontend teammates owned the Three.js scene and UI while I
+            owned the analyzer, storage schema, and alert logic. Defining a
+            simple contract around the 2D canvas and JSON entry shape let us
+            work in parallel and ship a working live demo before judging.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">Stack</h2>
+      <ul class="pills">
+        <li>Vanilla JavaScript (ES6+)</li><li>Three.js</li><li>HTML5 Canvas API</li>
+        <li>LocalStorage API</li><li>HTML5 / CSS3</li>
+      </ul>
+    </section>
+
+    <nav class="case-nav" aria-label="Project navigation">
+      <a href="whms.html" class="glass case-nav__link">
+        <span class="case-nav__dir">&larr; Previous Case Study</span>
+        <span class="case-nav__name">WHMS: Campus Wi-Fi Heat Map</span>
+      </a>
+      <a href="telemetrypi.html" class="glass case-nav__link case-nav__link--next">
+        <span class="case-nav__dir">Next Case Study &rarr;</span>
+        <span class="case-nav__name">TelemetryPi</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p><span class="footer__star">&#10022;</span> Built by Sean Salvador &middot; Quezon City</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img class="lightbox__img" src="" alt="" />
+    <p class="lightbox__caption"></p>
+  </dialog>
+
+  <script type="module" src="../js/starfield.js"></script>
+  <script src="../js/scroll.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

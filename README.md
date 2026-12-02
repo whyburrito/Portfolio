@@ -1,21 +1,22 @@
 # Portfolio
 
-My personal portfolio site — a static, single-page site with a Three.js starfield background.
+My personal portfolio site — a static, hybrid portfolio built with vanilla HTML, CSS, and JavaScript, featuring a self-hosted Three.js starfield background and dedicated engineering case study pages.
 
 **Live:** [whyburrito.github.io/Portfolio](https://whyburrito.github.io/Portfolio/)
 
 ## Stack
 
-- HTML / CSS / vanilla JavaScript
-- [Three.js](https://threejs.org/) (CDN) for the animated background
+- HTML5 / CSS3 / vanilla JavaScript
+- [Three.js](https://threejs.org/) (self-hosted ES module via import map) for the interactive starfield background
 
 ## Structure
 
-```
-├── index.html
-├── css/          # base, theme, layout, components, animations
-├── js/           # main, scroll, starfield
-└── assets/       # resume & media
+```text
+├── index.html          # Single-page portfolio overview
+├── projects/           # Dedicated case study pages (WHMS, AnonyMask, TelemetryPi)
+├── css/                # base, theme, layout, components, animations, case-study
+├── js/                 # main, scroll, starfield, vendor/three.module.min.js
+└── assets/             # resume, favicon, awards, and optimized project media
 ```
 
 ## License

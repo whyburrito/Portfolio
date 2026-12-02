@@ -26,7 +26,9 @@ try {
   renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
-    antialias: true,
+    // Points use a soft radial texture, so MSAA adds GPU cost with no visible gain
+    antialias: false,
+    powerPreference: "low-power",
   });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -160,9 +162,12 @@ let lastPointer = { x: 0, y: 0 };
 
 function isInteractiveTarget(target) {
   if (!(target instanceof Element)) return false;
+  // Anything that holds content (cards, text, images, dialogs) keeps normal
+  // click / text-selection behaviour. Only empty background starts a drag.
   return Boolean(
     target.closest(
-      "a, button, input, textarea, select, label, [download], .nav, .btn, .nav__toggle"
+      "a, button, input, textarea, select, label, dialog, .nav, .glass, " +
+        "p, h1, h2, h3, h4, li, figure, img, .case-meta, .flow"
     )
   );
 }

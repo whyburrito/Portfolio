@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WHMS Case Study · Sean Salvador</title>
+  <meta name="description" content="Case study of the CIIT Wi-Fi Heat Map System (WHMS): offline-first Flutter telemetry app, Firebase RBAC, and React-Leaflet admin dashboard." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="WHMS: Campus Wi-Fi Heat Map System · Case Study" />
+  <meta property="og:description" content="Offline-first Flutter surveyor, native Android Wi-Fi scanning, Firestore RBAC, and React-Leaflet indoor heat maps." />
+  <meta property="og:url" content="https://whyburrito.github.io/Portfolio/projects/whms.html" />
+  <meta property="og:image" content="https://whyburrito.github.io/Portfolio/assets/projects/whms/web-dashboard.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/case-study.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../js/vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="../js/vendor/three.module.min.js" />
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo" aria-label="Back to portfolio home">
+        <span class="nav__logo-star">&#10022;</span>
+        <span class="nav__logo-text">Sean Salvador</span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="../index.html#projects" class="nav__link">Projects</a>
+        <a href="../index.html#skills" class="nav__link">Skills</a>
+        <a href="../index.html#awards" class="nav__link">Awards</a>
+        <a href="../index.html#contact" class="nav__link">Contact</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="case-main">
+    <a href="../index.html#projects" class="case-back">&larr; Back to Portfolio</a>
+
+    <header class="case-hero reveal">
+      <span class="badge badge--muted">Private Repo &middot; Software Engineering 2</span>
+      <h1 class="case-hero__title">WHMS: Campus Wi-Fi Heat Map System</h1>
+      <p class="case-hero__lead">
+        A cross-platform Wi-Fi diagnostics tool built for CIIT's Interweave
+        campus. Field surveyors collect signal strength and internet speed room
+        by room on an offline-first Flutter app, and IT admins inspect dead
+        zones and congestion on a React web dashboard.
+      </p>
+      <div class="case-hero__actions">
+        <a href="#screenshots" class="btn btn--primary">View Screenshots</a>
+        <a href="../assets/Salvador_Resume_CV.pdf" class="btn btn--ghost" download>Download Resume</a>
+      </div>
+    </header>
+
+    <section class="glass case-meta reveal" aria-label="Project details">
+      <div class="case-meta__item">
+        <span class="case-meta__label">My Role</span>
+        <span class="case-meta__val">Mobile Owner &amp; Lead Integrator</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Timeline</span>
+        <span class="case-meta__val">Nov 2026 (5 Sprints)</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Team</span>
+        <span class="case-meta__val">6-person Scrum team</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Repository</span>
+        <span class="case-meta__val">Private (campus data)</span>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">The Problem &amp; My Scope</h2>
+      <div class="glass case-prose">
+        <p>
+          Wi-Fi complaints across multi-floor campuses are hard to act on when
+          reports are just "the internet is slow on the 6th floor." A room can
+          show strong signal bars (good RSSI) while still having unusable
+          download speeds because of AP congestion—or have no connection at
+          all, which breaks any survey app that expects a live internet link.
+        </p>
+        <p>
+          Across our 6-person Scrum team, I built the entire
+          <strong>Flutter mobile application</strong> (<code>whms_mobile</code>), set up
+          the <strong>Firebase backend, Auth, and Firestore RBAC rules</strong>,
+          and served as lead integrator on the <strong>React + Vite web
+          dashboard</strong> (<code>whms-web</code>)—reviewing, resolving conflicts, and
+          merging 9 team pull requests across floor plan management, heat map
+          generation, AP management, and CSV/PDF reporting modules.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">System Architecture</h2>
+      <div class="glass flow" role="img" aria-label="Data flow from Android WifiManager through Flutter SQLite cache and Firestore RBAC to React-Leaflet admin dashboard">
+        <div class="flow__step">
+          <span class="flow__tag">1. Native Android</span>
+          <span class="flow__title">WifiManager + HTTP</span>
+          <span class="flow__desc">MethodChannel reads RSSI, BSSID, frequency, and PHY link speed; 3s Cloudflare probe measures Mbps &amp; ping.</span>
+        </div>
+        <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow__step flow__step--accent">
+          <span class="flow__tag">2. Offline Cache</span>
+          <span class="flow__title">SQLite v5 (sqflite)</span>
+          <span class="flow__desc">Every scan, manual report, and floor-plan snapshot writes locally first so dead-zone walks never drop data.</span>
+        </div>
+        <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow__step">
+          <span class="flow__tag">3. Sync &amp; RBAC</span>
+          <span class="flow__title">Cloud Firestore</span>
+          <span class="flow__desc">Idempotent UUID batch uploads with exponential backoff; firestore.rules enforces admin-only writes.</span>
+        </div>
+        <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow__step">
+          <span class="flow__tag">4. Admin Web</span>
+          <span class="flow__title">React + Leaflet</span>
+          <span class="flow__desc">Indoor Cartesian floor plans (L.CRS.Simple), dual-metric heat maps, dead-zone panel, and CSV/PDF export.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section reveal" id="screenshots">
+      <h2 class="case-section__title">Interface Screenshots</h2>
+      <p class="case-prose" style="padding: 0 0 1rem; background: none; border: none;">
+        Click any image to view full size. Campus SSID, BSSID, and school email have been blurred for privacy.
+      </p>
+
+      <div class="gallery">
+        <figure class="glass shot">
+          <button type="button" class="shot__btn" data-lightbox="../assets/projects/whms/web-dashboard.webp" data-caption="WHMS Admin Web Dashboard — React-Leaflet 6th Floor heat map with room telemetry inspector and manual community reports.">
+            <img src="../assets/projects/whms/web-dashboard.webp" alt="WHMS web admin dashboard showing 6th floor Wi-Fi heat map and room inspector" loading="lazy" width="2374" height="1258" />
+          </button>
+          <figcaption>
+            <strong>Admin Web Dashboard:</strong> Live 6th Floor heat map with
+            clickable room overlays, dead-zone flag, room signal inspector, and
+            manual community reports.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery gallery--two" style="margin-top: 1.25rem;">
+        <figure class="glass shot shot--phone">
+          <button type="button" class="shot__btn" data-lightbox="../assets/projects/whms/mobile-floor-map.webp" data-caption="WHMS Flutter Mobile — direct flutter_svg 6th floor plan with Signal (dBm) and Speed (Mbps) toggle.">
+            <img src="../assets/projects/whms/mobile-floor-map.webp" alt="WHMS Flutter mobile app showing 6th floor SVG room heat map" loading="lazy" width="1080" height="2400" />
+          </button>
+          <figcaption>
+            <strong>Mobile Floor Map:</strong> Direct <code>flutter_svg</code> floor plan
+            synced from Firestore and cached in SQLite, with a toggle between
+            Signal (dBm) and Speed (Mbps).
+          </figcaption>
+        </figure>
+
+        <figure class="glass shot shot--phone">
+          <button type="button" class="shot__btn" data-lightbox="../assets/projects/whms/mobile-diagnostics.webp" data-caption="WHMS Flutter Mobile — room telemetry scan showing HTTP download speed, ping RTT, PHY link rate, and detected access point.">
+            <img src="../assets/projects/whms/mobile-diagnostics.webp" alt="WHMS Flutter mobile diagnostics screen measuring Wi-Fi speed, ping, and RSSI" loading="lazy" width="1080" height="2400" />
+          </button>
+          <figcaption>
+            <strong>Mobile Wi-Fi &amp; Speed Diagnostics:</strong> Captures
+            native Android RSSI/BSSID alongside active HTTP download throughput
+            and ping RTT, then queues records for sync.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">Key Engineering Decisions</h2>
+      <div class="decision-grid">
+        <article class="glass decision">
+          <span class="decision__kicker">Offline-First Sync</span>
+          <h3 class="decision__title">Idempotent UUID batches with backoff</h3>
+          <p class="decision__body">
+            Surveyors intentionally walk into Wi-Fi dead zones. Every scan gets
+            a deterministic UUID and writes to local SQLite first. When
+            connectivity returns, <code>SyncService</code> commits Firestore batches using
+            those UUIDs as document IDs (<code>SetOptions(merge: true)</code>), so retries
+            after flaky drops never create duplicate records.
+          </p>
+        </article>
+
+        <article class="glass decision">
+          <span class="decision__kicker">Dual-Metric Probing</span>
+          <h3 class="decision__title">Hard 3-second timeout on speed tests</h3>
+          <p class="decision__body">
+            RSSI alone misses congested access points, so we added an active
+            HTTP download and ping probe (<code>SpeedTestService</code>). To keep dead-zone
+            scans from hanging, the probe enforces a strict 3-second timeout and
+            gracefully records <code>0.0 Mbps</code> / <code>null</code> latency so local caching
+            always finishes.
+          </p>
+        </article>
+
+        <article class="glass decision">
+          <span class="decision__kicker">Security &amp; Roles</span>
+          <h3 class="decision__title">Admin-only web + Firestore RBAC</h3>
+          <p class="decision__body">
+            Rather than mixing admin controls into the student app, we split
+            platforms cleanly: regular users survey and view room conditions on
+            mobile, while <code>firestore.rules</code> restricts floor-plan edits, AP
+            registration, and record deletion to verified admin accounts.
+          </p>
+        </article>
+
+        <article class="glass decision">
+          <span class="decision__kicker">Mobile Rendering</span>
+          <h3 class="decision__title">Switched mobile maps to flutter_svg</h3>
+          <p class="decision__body">
+            Geographic tile libraries (<code>flutter_map</code> / <code>latlong2</code>) added
+            unnecessary lat/lng math for indoor rooms. Moving the mobile map to
+            direct <code>flutter_svg</code> pan-and-zoom with room tints kept it fast,
+            worked offline, and hid raw BSSID pins from regular students.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">Testing &amp; Field Validation</h2>
+      <div class="stats-grid">
+        <div class="glass stat">
+          <span class="stat__num">81</span>
+          <span class="stat__label">Room-by-room Android field scans across 8 floors</span>
+        </div>
+        <div class="glass stat">
+          <span class="stat__num">18</span>
+          <span class="stat__label">Unique campus access points discovered &amp; mapped</span>
+        </div>
+        <div class="glass stat">
+          <span class="stat__num">23 / 23</span>
+          <span class="stat__label">Automated tests passing (6 Flutter + 17 Vitest)</span>
+        </div>
+        <div class="glass stat">
+          <span class="stat__num">0</span>
+          <span class="stat__label">Flutter Analyzer &amp; ESLint errors on final build</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">Stack</h2>
+      <ul class="pills">
+        <li>Flutter</li><li>Dart</li><li>Android MethodChannel</li>
+        <li>SQLite (sqflite)</li><li>React 19</li><li>Vite</li>
+        <li>React-Leaflet</li><li>Firebase Auth</li><li>Cloud Firestore</li>
+        <li>Firestore Security Rules</li><li>Vitest</li>
+      </ul>
+    </section>
+
+    <nav class="case-nav" aria-label="Project navigation">
+      <a href="../index.html#projects" class="glass case-nav__link">
+        <span class="case-nav__dir">&larr; Portfolio</span>
+        <span class="case-nav__name">All Projects</span>
+      </a>
+      <a href="anonymask.html" class="glass case-nav__link case-nav__link--next">
+        <span class="case-nav__dir">Next Case Study &rarr;</span>
+        <span class="case-nav__name">AnonyMask Studio</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p><span class="footer__star">&#10022;</span> Built by Sean Salvador &middot; Quezon City</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img class="lightbox__img" src="" alt="" />
+    <p class="lightbox__caption"></p>
+  </dialog>
+
+  <script type="module" src="../js/starfield.js"></script>
+  <script src="../js/scroll.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

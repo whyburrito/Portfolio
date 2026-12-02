@@ -11,6 +11,7 @@
 /* Hero fills the viewport */
 .hero {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -56,7 +57,7 @@
 /* Skills groups */
 .skills__groups {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
 
@@ -69,6 +70,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
+  align-items: start;
 }
 
 /* Contact */
@@ -86,18 +88,34 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .about__grid,
+
+/* Tablet: two columns instead of jumping straight to one */
+@media (max-width: 960px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects__grid,
+  .awards__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
   .projects__grid,
   .skills__groups,
   .awards__grid {
     grid-template-columns: 1fr;
   }
-}
 
-@media (max-width: 600px) {
   .section {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
+  }
+
+  .about__bio,
+  .about__setup,
+  .contact {
+    padding: 1.5rem;
   }
 }

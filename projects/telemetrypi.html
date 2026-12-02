@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TelemetryPi Case Study · Sean Salvador</title>
+  <meta name="description" content="Case study of TelemetryPi: a Raspberry Pi Zero W and Flask hardware monitoring hub with push REST API, mDNS discovery, and 512MB RAM Linux swap tuning." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="TelemetryPi · Case Study" />
+  <meta property="og:description" content="Local hardware monitoring hub on a 512MB Raspberry Pi Zero W with push REST API, mDNS discovery, and PyInstaller Windows agent." />
+  <meta property="og:url" content="https://whyburrito.github.io/Portfolio/projects/telemetrypi.html" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/case-study.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../js/vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="../js/vendor/three.module.min.js" />
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo" aria-label="Back to portfolio home">
+        <span class="nav__logo-star">&#10022;</span>
+        <span class="nav__logo-text">Sean Salvador</span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="../index.html#projects" class="nav__link">Projects</a>
+        <a href="../index.html#skills" class="nav__link">Skills</a>
+        <a href="../index.html#awards" class="nav__link">Awards</a>
+        <a href="../index.html#contact" class="nav__link">Contact</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="case-main">
+    <a href="../index.html#projects" class="case-back">&larr; Back to Portfolio</a>
+
+    <header class="case-hero reveal">
+      <span class="badge badge--muted">Operating Systems Capstone &middot; Hardware + Software</span>
+      <h1 class="case-hero__title">TelemetryPi</h1>
+      <p class="case-hero__lead">
+        A local network hardware monitor running on a Raspberry Pi Zero W.
+        Windows PCs on the LAN push their live CPU, RAM, and system metrics to
+        a Flask server over mDNS, keeping monitoring completely off the host
+        machine without touching Windows Firewall rules.
+      </p>
+      <div class="case-hero__actions">
+        <a href="https://github.com/whyburrito/TelemetryPi" class="btn btn--primary" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        <a href="../assets/Salvador_Resume_CV.pdf" class="btn btn--ghost" download>Download Resume</a>
+      </div>
+    </header>
+
+    <section class="glass case-meta reveal" aria-label="Project details">
+      <div class="case-meta__item">
+        <span class="case-meta__label">My Role</span>
+        <span class="case-meta__val">Solo / Systems Developer</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Timeline</span>
+        <span class="case-meta__val">Mar 2026</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Target Hardware</span>
+        <span class="case-meta__val">Raspberry Pi Zero W (512MB)</span>
+      </div>
+      <div class="case-meta__item">
+        <span class="case-meta__label">Course</span>
+        <span class="case-meta__val">Operating Systems Capstone</span>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">The Problem</h2>
+      <div class="glass case-prose">
+        <p>
+          Standard PC monitoring tools either eat screen space on the machine
+          you're benchmarking or require installing heavy agent software and
+          opening inbound firewall ports so an external collector can poll
+          them.
+        </p>
+        <p>
+          For my Operating Systems capstone, I wanted a dedicated, cheap
+          monitoring box on the local network—using a 512MB Raspberry Pi Zero W
+          to collect and graph live stats from multiple PCs with minimal setup
+          on each Windows host.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">System Architecture</h2>
+      <div class="glass flow" role="img" aria-label="Data flow from Windows PyInstaller agent via mDNS push REST API to Raspberry Pi Zero W Flask server and Chart.js web dashboard">
+        <div class="flow__step">
+          <span class="flow__tag">1. Windows Agent</span>
+          <span class="flow__title">Standalone .exe</span>
+          <span class="flow__desc">PyInstaller-compiled Python script + Batch launcher. Zero Python install needed on host PCs.</span>
+        </div>
+        <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow__step flow__step--accent">
+          <span class="flow__tag">2. LAN Transport</span>
+          <span class="flow__title">Push REST + mDNS</span>
+          <span class="flow__desc">Clients resolve the Pi by .local hostname and POST JSON payloads—no inbound firewall rules or port forwarding.</span>
+        </div>
+        <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow__step">
+          <span class="flow__tag">3. Pi Zero W Hub</span>
+          <span class="flow__title">Flask + Linux Swap</span>
+          <span class="flow__desc">Receives multi-host telemetry on 512MB ARM hardware backed by a configured Linux virtual swap file.</span>
+        </div>
+        <span class="flow__arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow__step">
+          <span class="flow__tag">4. Web View</span>
+          <span class="flow__title">Chart.js Dashboard</span>
+          <span class="flow__desc">Live charts accessible from any browser on the network, tuned to avoid memory bloat over long runs.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">Key Engineering Challenges</h2>
+      <div class="decision-grid">
+        <article class="glass decision">
+          <span class="decision__kicker">Networking</span>
+          <h3 class="decision__title">Push REST API instead of polling</h3>
+          <p class="decision__body">
+            If the Pi tried to poll Windows machines directly, Windows Firewall
+            blocked inbound requests by default. Flipping the model to an
+            outbound HTTP POST from each PC—combined with mDNS (<code>.local</code>)
+            resolution so IPs never had to be hardcoded—made new hosts connect
+            on the first run.
+          </p>
+        </article>
+
+        <article class="glass decision">
+          <span class="decision__kicker">512MB ARM Constraint</span>
+          <h3 class="decision__title">Fixing Out-Of-Memory crashes</h3>
+          <p class="decision__body">
+            Running Flask and serving continuous telemetry updates on a 512MB
+            Raspberry Pi Zero W triggered Linux OOM kills during extended
+            sessions. Configuring a dedicated Linux virtual swap file and
+            capping/optimizing the frontend Chart.js update loop stabilized
+            long-running sessions.
+          </p>
+        </article>
+
+        <article class="glass decision">
+          <span class="decision__kicker">Deployment</span>
+          <h3 class="decision__title">Zero-install Windows client</h3>
+          <p class="decision__body">
+            Requiring Python and pip packages on every monitored PC defeated
+            the point of quick lab testing. Compiling the telemetry script into
+            a standalone executable with PyInstaller and a small Batch wrapper
+            let any Windows PC start reporting in one click.
+          </p>
+        </article>
+
+        <article class="glass decision">
+          <span class="decision__kicker">Host Overhead</span>
+          <h3 class="decision__title">Offloading storage &amp; charting</h3>
+          <p class="decision__body">
+            Because the Pi handles aggregation and web rendering, the monitored
+            PC only runs a lightweight background collector—keeping CPU and
+            memory footprint negligible while running games or benchmarks.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">Hardware &amp; Dashboard Media</h2>
+      <div class="glass media-slot">
+        <p class="media-slot__title">Source &amp; Setup Documentation on GitHub</p>
+        <p class="media-slot__desc">
+          Full Flask server code, Windows PyInstaller build scripts, and
+          Raspberry Pi setup instructions are available in the
+          <a href="https://github.com/whyburrito/TelemetryPi" target="_blank" rel="noopener" style="color: var(--color-gold-light); text-decoration: underline;">TelemetryPi repository</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="case-section reveal">
+      <h2 class="case-section__title">Stack</h2>
+      <ul class="pills">
+        <li>Python</li><li>Flask</li><li>Raspberry Pi Zero W</li>
+        <li>Linux (Virtual Swap)</li><li>REST API</li><li>mDNS</li>
+        <li>Chart.js</li><li>PyInstaller</li><li>Batch Scripting</li>
+      </ul>
+    </section>
+
+    <nav class="case-nav" aria-label="Project navigation">
+      <a href="anonymask.html" class="glass case-nav__link">
+        <span class="case-nav__dir">&larr; Previous Case Study</span>
+        <span class="case-nav__name">AnonyMask Studio</span>
+      </a>
+      <a href="../index.html#projects" class="glass case-nav__link case-nav__link--next">
+        <span class="case-nav__dir">Back to &rarr;</span>
+        <span class="case-nav__name">All Projects</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p><span class="footer__star">&#10022;</span> Built by Sean Salvador &middot; Quezon City</p>
+  </footer>
+
+  <script type="module" src="../js/starfield.js"></script>
+  <script src="../js/scroll.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

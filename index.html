@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sean Audric Salvador — Computer Science student and full-stack developer. Portfolio of projects, skills, and awards." />
   <title>Sean Salvador · Portfolio</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta name="description" content="Sean Audric Salvador, Computer Science student at CIIT in Quezon City. Projects in Flutter, React, Firebase, Python, and Raspberry Pi." />
+
+  <!-- Social previews (LinkedIn, Discord, Messenger) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sean Salvador · Portfolio" />
+  <meta property="og:description" content="Computer Science student at CIIT. Web, mobile, and small-hardware projects with case studies." />
+  <meta property="og:url" content="https://whyburrito.github.io/Portfolio/" />
+  <meta property="og:image" content="https://whyburrito.github.io/Portfolio/assets/projects/whms/web-dashboard.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,8 +36,6 @@
       }
     }
   </script>
-
-  <!-- Start fetching the starfield engine as early as possible -->
   <link rel="modulepreload" href="js/vendor/three.module.min.js" />
 
   <!-- No-JS fallback: ensure reveal content is visible without JavaScript -->
@@ -38,23 +46,22 @@
   </noscript>
 </head>
 <body>
-  <!-- Three.js starfield canvas -->
-  <canvas id="bg"></canvas>
+  <canvas id="bg" aria-hidden="true"></canvas>
 
-  <!-- Navigation -->
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a href="#hero" class="nav__logo" aria-label="Home">
         <span class="nav__logo-star">&#10022;</span>
         <span class="nav__logo-text">Sean Salvador</span>
       </a>
-      <nav class="nav__links" aria-label="Primary">
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
         <a href="#about" class="nav__link" data-target="about">About</a>
         <a href="#projects" class="nav__link" data-target="projects">Projects</a>
-        <a href="#skills" class="nav__link" data-target="skills">Skills &amp; Awards</a>
+        <a href="#skills" class="nav__link" data-target="skills">Skills</a>
+        <a href="#awards" class="nav__link" data-target="awards">Awards</a>
         <a href="#contact" class="nav__link" data-target="contact">Contact</a>
       </nav>
-      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -64,16 +71,18 @@
     <!-- Hero -->
     <section id="hero" class="hero section">
       <div class="hero__content">
-        <p class="hero__eyebrow reveal">Computer Science &middot; Full-Stack &middot; Hardware</p>
+        <p class="hero__eyebrow reveal">Computer Science &middot; CIIT, Quezon City</p>
         <h1 class="hero__name reveal">Sean Audric Salvador</h1>
         <p class="hero__tagline reveal">
-          Full-stack developer charting a course through software, hardware, and
-          everything in between.
+          I build web and mobile apps with Flutter, React, and Firebase. Lately
+          that means offline sync, role-based access rules, and getting Python
+          to run reliably on a 512MB Raspberry Pi.
         </p>
         <div class="hero__cta reveal">
-          <a href="#projects" class="btn btn--primary">View My Work</a>
+          <a href="#projects" class="btn btn--primary">See Projects</a>
           <a href="assets/Salvador_Resume_CV.pdf" class="btn btn--ghost" download>Download Resume</a>
         </div>
+        <p class="hero__hint reveal">Drag the empty background to spin the stars.</p>
       </div>
       <a href="#about" class="hero__scroll" aria-label="Scroll to About">
         <span class="hero__scroll-dot"></span>
@@ -89,22 +98,30 @@
       <div class="about__grid">
         <div class="glass about__bio reveal">
           <p>
-            I'm a Computer Science student based in the Philippines, passionate
-            about full-stack development, hardware integration, and building
-            applications that solve real-world problems.
+            I'm a Computer Science student at
+            <strong>CIIT College of Innovation and Integrated Technology</strong>
+            in Quezon City.
           </p>
           <p>
-            Whether I'm designing serverless mobile apps or wiring up local IoT
-            networks, I love tackling complex backend logic and system
-            architecture. Currently studying at
-            <strong>CIIT College of Innovation and Integrated Technology</strong>
+            Most of my projects are team builds for class or hackathons, and I
+            usually end up on the data and integration side: designing the
+            local database, writing the sync logic, setting up Firebase rules,
+            and merging everyone's branches before the demo.
           </p>
+          <p>
+            Outside of class I build and tune small form factor PCs and run
+            local AI models on them.
+          </p>
+          <ul class="facts">
+            <li><span class="facts__label">Degree</span><span class="facts__value">BS Computer Science, 2024 &ndash; 2028 (expected)</span></li>
+            <li><span class="facts__label">GPA</span><span class="facts__value">3.69 / 4.00</span></li>
+            <li><span class="facts__label">Based in</span><span class="facts__value">Quezon City, Philippines</span></li>
+          </ul>
         </div>
         <aside class="glass about__setup reveal">
           <h3 class="about__setup-title">Current Setup</h3>
           <p class="about__setup-sub">
-            When I'm not coding, I'm building, benchmarking, and tuning my custom
-            SFF rig.
+            My main machine, which I built and keep tuning.
           </p>
           <ul class="spec-list">
             <li><span class="spec-list__key">CPU</span><span class="spec-list__val">AMD Ryzen 7 9800X3D</span></li>
@@ -122,110 +139,280 @@
     <section id="projects" class="section">
       <div class="section__head reveal">
         <span class="section__ticket" aria-hidden="true"></span>
-        <h2 class="section__title">Notable Projects</h2>
+        <h2 class="section__title">Featured Projects</h2>
       </div>
+
       <div class="projects__grid">
-        <!-- AnonyMask -->
+        <!-- WHMS -->
         <article class="glass card reveal">
-          <div class="card__top">
-            <h3 class="card__title">AnonyMask Studio</h3>
-            <span class="badge badge--gold">&#127942; 1st Place &amp; Most Innovative</span>
+          <a href="projects/whms.html" class="card__media" tabindex="-1" aria-hidden="true">
+            <img src="assets/projects/whms/web-dashboard.webp" alt="" loading="lazy" width="2374" height="1258" />
+          </a>
+          <div class="card__body">
+            <div class="card__top">
+              <span class="badge badge--muted">Private repo &middot; Team project</span>
+              <h3 class="card__title"><a href="projects/whms.html">WHMS: Campus Wi-Fi Heat Map</a></h3>
+              <p class="card__meta">Software Engineering 2 &middot; Nov 2026</p>
+            </div>
+            <p class="card__desc">
+              A Flutter app records Wi-Fi signal and internet speed room by
+              room across CIIT, keeps working offline, and syncs to Firestore.
+              Admins see the results as heat maps on a React dashboard.
+            </p>
+            <ul class="tags">
+              <li>Flutter</li><li>React</li><li>Firebase</li><li>SQLite</li>
+            </ul>
+            <div class="card__actions">
+              <a href="projects/whms.html" class="card__link card__link--primary">Read case study &rarr;</a>
+            </div>
           </div>
-          <p class="card__desc">
-            An interactive 3D mental health web app built with Vanilla JS and
-            Three.js. Features a real-time visual emotion analyzer that quantifies
-            brushstrokes into emotional metrics from HTML5 canvas pixel data.
-          </p>
-          <ul class="tags">
-            <li>JavaScript</li><li>Three.js</li><li>Canvas API</li><li>LocalStorage</li>
-          </ul>
-          <a href="https://github.com/whyburrito/GrupoNgMalalakas-Hackathon" class="card__link" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         </article>
 
-        <!-- Foodika -->
+        <!-- AnonyMask -->
         <article class="glass card reveal">
-          <div class="card__top">
-            <h3 class="card__title">Foodika</h3>
+          <a href="projects/anonymask.html" class="card__media" tabindex="-1" aria-hidden="true">
+            <img src="assets/projects/anonymask/studio.webp" alt="" loading="lazy" width="1800" height="1013" />
+          </a>
+          <div class="card__body">
+            <div class="card__top">
+              <span class="badge badge--gold">&#127942; 1st Place &amp; Most Innovative</span>
+              <h3 class="card__title"><a href="projects/anonymask.html">AnonyMask Studio</a></h3>
+              <p class="card__meta">CIIT Hackathon Jam 2026 &middot; Mar 2026</p>
+            </div>
+            <p class="card__desc">
+              A mood journal where you paint on a 3D mask instead of writing.
+              The app reads the colors you used and estimates how you're
+              feeling. Built in 48 hours with a team of five.
+            </p>
+            <ul class="tags">
+              <li>JavaScript</li><li>Three.js</li><li>Canvas API</li><li>LocalStorage</li>
+            </ul>
+            <div class="card__actions">
+              <a href="projects/anonymask.html" class="card__link card__link--primary">Read case study &rarr;</a>
+              <a href="https://whyburrito.github.io/GrupoNgMalalakas-Hackathon/Pages/PaintPage.html" class="card__link" target="_blank" rel="noopener">Live demo</a>
+              <a href="https://github.com/whyburrito/GrupoNgMalalakas-Hackathon" class="card__link" target="_blank" rel="noopener">GitHub</a>
+            </div>
           </div>
-          <p class="card__desc">
-            A dual-sided (B2B/B2C) food discovery and loyalty app engineered with
-            Flutter and a serverless Firebase backend, featuring a real-time
-            closed-loop point economy and a demographic analytics dashboard.
-          </p>
-          <ul class="tags">
-            <li>Flutter</li><li>Dart</li><li>Firebase</li><li>Firestore</li>
-          </ul>
-          <a href="https://github.com/whyburrito/Technopreneurship-Foodika" class="card__link" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         </article>
 
         <!-- TelemetryPi -->
         <article class="glass card reveal">
-          <div class="card__top">
-            <h3 class="card__title">TelemetryPi</h3>
-            <span class="badge badge--gold">&#127942; Special Participation</span>
+          <a href="projects/telemetrypi.html" class="card__media card__media--diagram" tabindex="-1" aria-hidden="true">
+            <span class="mini-flow">
+              <span class="mini-flow__node">Windows PCs</span>
+              <span class="mini-flow__arrow">JSON push &rarr;</span>
+              <span class="mini-flow__node mini-flow__node--accent">Pi Zero W</span>
+              <span class="mini-flow__arrow">&rarr;</span>
+              <span class="mini-flow__node">Dashboard</span>
+            </span>
+          </a>
+          <div class="card__body">
+            <div class="card__top">
+              <span class="badge badge--muted">Hardware + software</span>
+              <h3 class="card__title"><a href="projects/telemetrypi.html">TelemetryPi</a></h3>
+              <p class="card__meta">Operating Systems course &middot; Mar 2026</p>
+            </div>
+            <p class="card__desc">
+              A Raspberry Pi Zero W that collects performance stats from PCs on
+              the same network and charts them in a web dashboard, without
+              opening any ports on the PCs.
+            </p>
+            <ul class="tags">
+              <li>Python</li><li>Flask</li><li>Raspberry Pi</li><li>Linux</li>
+            </ul>
+            <div class="card__actions">
+              <a href="projects/telemetrypi.html" class="card__link card__link--primary">Read case study &rarr;</a>
+              <a href="https://github.com/whyburrito/TelemetryPi" class="card__link" target="_blank" rel="noopener">GitHub</a>
+            </div>
           </div>
-          <p class="card__desc">
-            A localized hardware monitoring hub using a Raspberry Pi Zero W and
-            Python. Architected a firewall-bypassing "Push" REST API with mDNS
-            resolution to track network-wide PC metrics with zero host overhead.
-          </p>
-          <ul class="tags">
-            <li>Python</li><li>Flask</li><li>Raspberry Pi</li><li>REST API</li>
-          </ul>
-          <a href="https://github.com/whyburrito/TelemetryPi" class="card__link" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         </article>
       </div>
+
+      <!-- More projects -->
+      <h3 class="subheading reveal">More Projects</h3>
+      <ul class="more-list">
+        <li class="glass more-item reveal">
+          <div class="more-item__main">
+            <h4 class="more-item__title">Hands-Free Voice Journal</h4>
+            <p class="more-item__desc">
+              A journal you control by voice. A 6-state finite-state machine
+              handles wake words, recording, and saving, and regex pulls tags,
+              priorities, and dates out of what you say. Speech recognition can
+              run on Groq's Whisper API, the browser's built-in engine, or fully
+              offline in the browser.
+            </p>
+            <ul class="tags tags--small">
+              <li>TypeScript</li><li>React</li><li>Web Audio API</li><li>IndexedDB</li>
+            </ul>
+          </div>
+          <div class="more-item__side">
+            <span class="more-item__meta">Automata Theory &middot; 4-person team</span>
+            <div class="more-item__links">
+              <a href="https://voice-controlled-fsm-daily-journal.vercel.app/" class="card__link" target="_blank" rel="noopener">Live demo</a>
+              <a href="https://github.com/whyburrito/Voice-Controlled-FSM-Daily-Journal" class="card__link" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="glass more-item reveal">
+          <div class="more-item__main">
+            <h4 class="more-item__title">Foodika</h4>
+            <p class="more-item__desc">
+              Food discovery and pre-ordering app with a points-based loyalty
+              system. Customers order from one side of the app; merchants
+              manage orders and see customer age demographics on the other.
+            </p>
+            <ul class="tags tags--small">
+              <li>Flutter</li><li>Dart</li><li>Firebase</li>
+            </ul>
+          </div>
+          <div class="more-item__side">
+            <span class="more-item__meta">Technopreneurship</span>
+            <div class="more-item__links">
+              <a href="https://github.com/whyburrito/Technopreneurship-Foodika" class="card__link" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="glass more-item reveal">
+          <div class="more-item__main">
+            <h4 class="more-item__title">S-Retail-Hub</h4>
+            <p class="more-item__desc">
+              Retail app with separate admin and customer roles, live inventory
+              updates, and a QR-code loyalty and voucher system.
+            </p>
+            <ul class="tags tags--small">
+              <li>Flutter</li><li>Firebase</li>
+            </ul>
+          </div>
+          <div class="more-item__side">
+            <span class="more-item__meta">Mobile development</span>
+            <div class="more-item__links">
+              <a href="https://github.com/whyburrito/S-Retail-Hub" class="card__link" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="glass more-item reveal">
+          <div class="more-item__main">
+            <h4 class="more-item__title">MERN E-Commerce Store</h4>
+            <p class="more-item__desc">
+              Online store with JWT login, a protected admin dashboard, and
+              cart and session state handled through React Context.
+            </p>
+            <ul class="tags tags--small">
+              <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li>
+            </ul>
+          </div>
+          <div class="more-item__side">
+            <span class="more-item__meta">CS221 coursework</span>
+            <div class="more-item__links">
+              <a href="https://github.com/whyburrito/CS221-2_Salvador" class="card__link" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+
       <div class="projects__all reveal">
         <a href="https://github.com/whyburrito?tab=repositories" class="btn btn--ghost" target="_blank" rel="noopener">
-          View All Repositories &rarr;
+          All Repositories on GitHub &rarr;
         </a>
       </div>
     </section>
 
-    <!-- Skills & Awards -->
+    <!-- Skills -->
     <section id="skills" class="section">
       <div class="section__head reveal">
         <span class="section__ticket" aria-hidden="true"></span>
-        <h2 class="section__title">Skills &amp; Awards</h2>
+        <h2 class="section__title">Skills</h2>
       </div>
 
       <div class="skills__groups">
         <div class="glass skill-group reveal">
           <h3 class="skill-group__title">Languages</h3>
           <ul class="pills">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Dart</li><li>Java</li>
-            <li>C++</li><li>C#</li><li>PHP</li><li>SQL</li><li>Python</li>
+            <li>JavaScript</li><li>TypeScript</li><li>Dart</li><li>Python</li>
+            <li>SQL</li><li>HTML / CSS</li>
+          </ul>
+          <p class="skill-group__note">Also used in coursework: Java, C++, C#, PHP</p>
+        </div>
+        <div class="glass skill-group reveal">
+          <h3 class="skill-group__title">Frameworks &amp; Libraries</h3>
+          <ul class="pills">
+            <li>React</li><li>Vite</li><li>Flutter</li><li>Flask</li>
+            <li>Three.js</li><li>Leaflet</li><li>Chart.js</li>
           </ul>
         </div>
         <div class="glass skill-group reveal">
-          <h3 class="skill-group__title">Frameworks &amp; Tools</h3>
+          <h3 class="skill-group__title">Backend, Data &amp; Tools</h3>
           <ul class="pills">
-            <li>Flutter</li><li>Firebase</li><li>Three.js</li><li>Git / GitHub</li>
-            <li>Flask</li><li>NetBeans</li><li>VS Code</li><li>Android Studio</li>
+            <li>Firebase (Firestore, Auth)</li><li>SQLite</li><li>MongoDB</li>
+            <li>Node.js</li><li>REST APIs</li><li>Git / GitHub</li><li>Linux</li>
           </ul>
         </div>
         <div class="glass skill-group reveal">
           <h3 class="skill-group__title">Hardware &amp; Systems</h3>
           <ul class="pills">
-            <li>PC Building (SFF)</li><li>Local AI (Ollama, LM Studio)</li>
-            <li>Raspberry Pi / IoT</li>
+            <li>Raspberry Pi / IoT</li><li>Android MethodChannel</li>
+            <li>Local AI (Ollama, LM Studio)</li>
           </ul>
         </div>
       </div>
+    </section>
 
-      <h3 class="subheading reveal">Awards &amp; Certifications</h3>
+    <!-- Awards -->
+    <section id="awards" class="section">
+      <div class="section__head reveal">
+        <span class="section__ticket" aria-hidden="true"></span>
+        <h2 class="section__title">Awards</h2>
+      </div>
+
       <div class="awards__grid">
         <figure class="glass award reveal">
-          <img src="assets/CIIT Hackathon Jam 2026 - Group ng Malalakas - Best Overall.png" alt="CIIT Hackathon Jam 2026 — Best Overall Project certificate" loading="lazy" />
-          <figcaption>Best Overall Project &mdash; CIIT Hackathon Jam 2026</figcaption>
+          <button type="button" class="award__thumb" data-lightbox="assets/award-best-overall.webp" data-caption="Best Overall Project certificate, CIIT Hackathon Jam 2026">
+            <img src="assets/award-best-overall.webp" alt="CIIT Hackathon Jam 2026 Best Overall Project certificate" loading="lazy" width="1600" height="1236" />
+            <span class="award__zoom">View certificate</span>
+          </button>
+          <figcaption>
+            <span class="award__title">Best Overall Project</span>
+            <span class="award__event">CIIT Hackathon Jam 2026</span>
+            <span class="award__context">
+              Top prize at CIIT's college-wide 48-hour hackathon. Our team of
+              five built <a href="projects/anonymask.html">AnonyMask Studio</a>
+              around the event theme, "Masks". I wrote the emotion analysis
+              and data logic.
+            </span>
+          </figcaption>
         </figure>
+
         <figure class="glass award reveal">
-          <img src="assets/CIIT Hackathon Jam 2026 - Group ng Malalalakas - Innovative.png" alt="CIIT Hackathon Jam 2026 — Most Innovative Solution certificate" loading="lazy" />
-          <figcaption>Most Innovative Solution &mdash; CIIT Hackathon Jam 2026</figcaption>
+          <button type="button" class="award__thumb" data-lightbox="assets/award-most-innovative.webp" data-caption="Most Innovative Solution certificate, CIIT Hackathon Jam 2026">
+            <img src="assets/award-most-innovative.webp" alt="CIIT Hackathon Jam 2026 Most Innovative Solution certificate" loading="lazy" width="1600" height="1236" />
+            <span class="award__zoom">View certificate</span>
+          </button>
+          <figcaption>
+            <span class="award__title">Most Innovative Solution</span>
+            <span class="award__event">CIIT Hackathon Jam 2026</span>
+            <span class="award__context">
+              A second award at the same event, for the idea behind AnonyMask:
+              tracking mood through painting instead of typing, since people
+              tend to edit themselves when they write.
+            </span>
+          </figcaption>
         </figure>
+
         <figure class="glass award award--text reveal">
-          <div class="award__glyph">&#127891;</div>
-          <figcaption>Research &amp; Innovation Award &mdash; CIIT Senior High School (2024)</figcaption>
+          <div class="award__glyph" aria-hidden="true">&#127891;</div>
+          <figcaption>
+            <span class="award__title">Research &amp; Innovation Award</span>
+            <span class="award__event">CIIT Senior High School &middot; June 2024</span>
+            <span class="award__context">
+              Given to EduGate, my five-person senior high capstone. We ran it
+              as a mock company building an RFID check-in kiosk for schools,
+              then exhibited the kiosk on campus. I also edited the company's
+              newsletter.
+            </span>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -238,8 +425,8 @@
       </div>
       <div class="glass contact reveal">
         <p class="contact__lead">
-          Have a project, an opportunity, or just want to talk? The next stop
-          is yours to choose!
+          Email is the fastest way to reach me. If you just want the one-page
+          summary, my resume is below.
         </p>
         <div class="contact__links">
           <a href="mailto:sean.salvador0203@gmail.com" class="btn btn--primary">Email Me</a>
@@ -247,6 +434,7 @@
           <a href="https://www.linkedin.com/in/sean-salvador" class="btn btn--ghost" target="_blank" rel="noopener">LinkedIn</a>
           <a href="assets/Salvador_Resume_CV.pdf" class="btn btn--gold" download>Download Resume</a>
         </div>
+        <p class="contact__email">sean.salvador0203@gmail.com</p>
       </div>
     </section>
   </main>
@@ -255,7 +443,13 @@
     <p><span class="footer__star">&#10022;</span> Built by Sean Salvador &middot; Quezon City</p>
   </footer>
 
-  <!-- Three.js starfield (self-hosted module resolved via the import map in <head>) -->
+  <!-- Lightbox for certificates and screenshots -->
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img class="lightbox__img" src="" alt="" />
+    <p class="lightbox__caption"></p>
+  </dialog>
+
   <script type="module" src="js/starfield.js"></script>
   <script src="js/scroll.js" defer></script>
   <script src="js/main.js" defer></script>
